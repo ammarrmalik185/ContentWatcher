@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "chats": [
+    {
+      "id": "b3399af1-877f-466a-921e-b4540d61fe66",
+      "provider": "Claude Code",
+      "title": "need to ready this to launch on the chrome store, also create an icon ",
+      "created": "2026-12-15T05:31:21.561975+00:00",
+      "git_sync": true,
+      "messages": [
+        {
+          "role": "user",
+          "text": "need to ready this to launch on the chrome store, also create an icon for it",
+          "time": "2026-12-15T05:31:28.974774+00:00",
+          "options": {
+            "provider": "Claude Code",
+            "permission": "approve",
+            "model": "sonnet",
+            "effort": "medium"
+          }
+        },
+        {
+          "role": "assistant",
+          "text": "The extension now has an icon and a clean upload package at `dist/content-watcher-2.0.0.zip`. It still needs a hosted room server, a privacy-policy URL, screenshots and a promo tile before you can submit. I didn't load the extension in Chrome, and the `npm test` run printed no pass/fail summary, so treat it as unconfirmed.\n\n**What I changed**\n- **Icon:** a lime ring with a play triangle on a dark rounded square, matching the extension's colours. The 16, 32, 48 and 128 px versions are in `Content Watcher/icons/`, and the 512 px master is `store/icon-512.png`. `scripts/make-icons.py` regenerates them.\n- **Manifest:** it now lists the icons, and the name is \"Content Watcher: Watch Together\" (the em dash is gone).\n- **Popup:** the room server field no longer defaults to `http://localhost:8787`, so store users see the `https://watch.example.com` placeholder.\n- **Packaging:** `npm run package` builds the zip. It contains only the extension files, with proper paths.\n- **Store copy:** `store/LISTING.md` has the description, single-purpose statement, permission justifications and data disclosures. `store/PRIVACY.md` is a privacy policy.\n\n**What's left for you**\n1. **Room server:** deploy `server/index.js` at a public HTTPS address. As shipped, users have no server to enter. You could also pre-fill your deployed address as the popup default.\n2. **Privacy policy:** put your email where `PRIVACY.md` says `<YOUR-EMAIL-HERE>`, and host it at a public URL for the dashboard.\n3. **Store assets:** capture 1–5 screenshots at 1280×800 and make a 440×280 promo tile.\n4. **Submission:** register a Chrome developer account ($5 one-time fee) and upload the zip.\n5. **Review risk:** `tabCapture` plus `https://*/*` host permissions can slow review. The permission justifications are written up in `LISTING.md`.\n\nI haven't committed anything.",
+          "provider": "Claude Code",
+          "time": "2026-12-15T05:32:53.934992+00:00",
+          "duration_seconds": 84
+        }
+      ]
+    }
+  ]
+}
